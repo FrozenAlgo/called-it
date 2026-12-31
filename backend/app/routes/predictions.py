@@ -45,6 +45,7 @@ def create_prediction_route(
         challenge = generate_ai_challenge(
             prediction=saved_prediction["prediction"],
             game_title=saved_prediction["game_title"],
+            confidence=saved_prediction["confidence"],
         )
         if not challenge or not challenge.strip():
             return fallback_prediction

@@ -17,6 +17,8 @@ class Settings:
     gemini_api_key: str
     gemini_model: str
     ai_provider: str
+    ollama_base_url: str
+    ollama_model: str
 
 
 def get_settings() -> Settings:
@@ -27,4 +29,9 @@ def get_settings() -> Settings:
         gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
         gemini_model=os.getenv("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite",
         ai_provider=os.getenv("AI_PROVIDER", "api").strip().lower() or "api",
+        ollama_base_url=(
+            os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").strip().rstrip("/")
+            or "http://localhost:11434"
+        ),
+        ollama_model=os.getenv("OLLAMA_MODEL", "").strip() or "qwen2.5:0.5b",
     )

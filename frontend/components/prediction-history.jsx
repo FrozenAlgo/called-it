@@ -132,7 +132,7 @@ function PredictionCard({
           {typeof prediction.ai_challenge === "string" &&
           prediction.ai_challenge.trim()
             ? prediction.ai_challenge
-            : "AI challenge not available yet"}
+          : "AI challenge unavailable"}
         </p>
       </section>
 

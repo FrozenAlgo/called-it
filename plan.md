@@ -47,17 +47,19 @@ Row Level Security is enabled. The `service_role` is granted SELECT, INSERT, UPD
 
 - **Problem 1 — Supabase database and SQL:** Complete. The project owner reports running `table.sql` in Supabase and verifying the three sample records.
 - **Problem 2 — Python backend:** FastAPI implementation and Supabase connection have been tested. DELETE has not been fully verified against Supabase.
-- **Problem 3 — Next.js frontend:** In progress. The frontend will use JavaScript/JSX and the FastAPI API as its only data source.
+- **Problem 3 — Next.js frontend:** Complete. The JavaScript/JSX dashboard uses FastAPI as its only data source; lint and production build pass.
+- **Problem 4 — AI Challenger:** Implemented and covered by mocked backend tests. Gemini live integration has not been tested; prediction creation continues if AI is unavailable.
 
 ## Current implementation milestone
 
-**Problem 3 — Next.js frontend:** Recreate the supplied Stitch dashboard as an API-connected Next.js App Router application. No AI provider integration, authentication, or SaaS features are in scope for this milestone.
+**Problem 4 — AI Challenger:** Generate and persist one optional Gemini challenge after a successful prediction insert. Ollama, authentication, RAG, and SaaS features remain out of scope.
 
 ## Planned implementation sequence
 
-1. Complete Problem 3, including responsive UI, real API integration, and frontend validation.
-2. In a later milestone, add the provider-independent AI challenger and integrate it so AI errors do not block prediction creation.
-3. Validate the end-to-end assignment behavior and document setup and submission materials.
+1. Problems 1 and 3 are complete; the project owner reports executing the Problem 1 SQL and verifying its sample records.
+2. Problem 4 is implemented with mocked Gemini tests; make a deliberate live Gemini request to verify provider credentials and connectivity.
+3. Complete end-to-end validation against Supabase, including DELETE, which remains unverified against Supabase.
+4. Treat Ollama (`qwen2.5:0.5b`) as a separate bonus milestone.
 
 ## Deferred direction
 

@@ -44,6 +44,25 @@ def create_prediction(
     return rows[0]
 
 
+def update_prediction_ai_challenge(
+    client: DatabaseClient,
+    prediction_id: int,
+    ai_challenge: str,
+) -> dict[str, Any] | None:
+    response = _execute(
+        client.table("predictions")
+        .update({"ai_challenge": ai_challenge})
+        .eq("id", prediction_id)
+        .select("*")
+    )
+    rows = _rows(response)
+    if not rows:
+        return None
+    if len(rows) != 1:
+        raise SupabaseOperationError("Supabase returned multiple predictions for one ID.")
+    return rows[0]
+
+
 def list_predictions(client: DatabaseClient) -> list[dict[str, Any]]:
     response = _execute(
         client.table("predictions")

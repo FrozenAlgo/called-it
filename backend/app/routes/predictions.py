@@ -11,12 +11,14 @@ from app.models.prediction import (
     PredictionResponse,
     StatsResponse,
 )
+from app.services.ai_challenge import generate_ai_challenge
 from app.services.predictions import (
     SupabaseOperationError,
     create_prediction,
     delete_prediction,
     get_prediction_stats,
     list_predictions,
+    update_prediction_ai_challenge,
     update_prediction_outcome,
 )
 
@@ -36,7 +38,36 @@ def create_prediction_route(
     prediction: PredictionCreate,
     client: SupabaseDependency,
 ) -> dict:
-    return create_prediction(client, prediction)
+    saved_prediction = create_prediction(client, prediction)
+    fallback_prediction = {**saved_prediction, "ai_challenge": None}
+
+    try:
+        challenge = generate_ai_challenge(
+            prediction=saved_prediction["prediction"],
+            game_title=saved_prediction["game_title"],
+        )
+        if not challenge or not challenge.strip():
+            return fallback_prediction
+
+        updated_prediction = update_prediction_ai_challenge(
+            client=client,
+            prediction_id=saved_prediction["id"],
+            ai_challenge=challenge.strip(),
+        )
+        if updated_prediction is None:
+            logger.warning(
+                "AI challenge could not be saved for prediction id %s.",
+                saved_prediction["id"],
+            )
+            return fallback_prediction
+        return updated_prediction
+    except Exception as error:
+        logger.warning(
+            "AI challenge unavailable for prediction id %s (%s).",
+            saved_prediction.get("id", "unknown"),
+            type(error).__name__,
+        )
+        return fallback_prediction
 
 
 @router.get("/predictions", response_model=list[PredictionResponse])

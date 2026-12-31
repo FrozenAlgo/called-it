@@ -43,17 +43,21 @@ Called It is an esports and gaming tournament prediction intelligence platform. 
 
 Row Level Security is enabled. The `service_role` is granted SELECT, INSERT, UPDATE, and DELETE; no client-facing policies or credentials are added by this milestone.
 
+## Milestone status
+
+- **Problem 1 — Supabase database and SQL:** Complete. The project owner reports running `table.sql` in Supabase and verifying the three sample records.
+- **Problem 2 — Python backend:** FastAPI implementation and Supabase connection have been tested. DELETE has not been fully verified against Supabase.
+- **Problem 3 — Next.js frontend:** In progress. The frontend will use JavaScript/JSX and the FastAPI API as its only data source.
+
 ## Current implementation milestone
 
-**Problem 1 — Supabase database and SQL:** Create the schema and illustrative seed/verification SQL in root `table.sql`. The SQL has not been run against Supabase; execution and verification remain a manual step.
+**Problem 3 — Next.js frontend:** Recreate the supplied Stitch dashboard as an API-connected Next.js App Router application. No AI provider integration, authentication, or SaaS features are in scope for this milestone.
 
 ## Planned implementation sequence
 
-1. Complete and verify Problem 1, the Supabase database and SQL milestone.
-2. Implement the backend data/API layer, including statistics and robust prediction saving.
-3. Add the provider-independent AI challenger and integrate it so AI errors do not block prediction creation.
-4. Implement the JavaScript/JSX Next.js UI against the FastAPI API.
-5. Validate the end-to-end assignment behavior and document setup and submission materials.
+1. Complete Problem 3, including responsive UI, real API integration, and frontend validation.
+2. In a later milestone, add the provider-independent AI challenger and integrate it so AI errors do not block prediction creation.
+3. Validate the end-to-end assignment behavior and document setup and submission materials.
 
 ## Deferred direction
 

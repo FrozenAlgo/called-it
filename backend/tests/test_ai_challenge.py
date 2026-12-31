@@ -25,7 +25,7 @@ def test_settings_default_to_api_provider_and_gemini_flash(monkeypatch) -> None:
     settings = get_settings()
 
     assert settings.gemini_api_key == ""
-    assert settings.gemini_model == "gemini-3.8-flash"
+    assert settings.gemini_model == "gemini-3.5-flash-lite"
     assert settings.ai_provider == "api"
 
 

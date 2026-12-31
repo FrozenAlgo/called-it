@@ -297,7 +297,7 @@ def test_missing_gemini_key_keeps_prediction_creation_working(
         supabase_service_role_key="",
         frontend_origin="http://localhost:3000",
         gemini_api_key="",
-        gemini_model="gemini-3.8-flash",
+        gemini_model="gemini-3.5-flash-lite",
         ai_provider="api",
     )
     gemini_client = Mock()
@@ -335,7 +335,7 @@ def test_gemini_failure_does_not_leak_key_to_logs_or_response(
         supabase_service_role_key="",
         frontend_origin="http://localhost:3000",
         gemini_api_key=secret,
-        gemini_model="gemini-3.8-flash",
+        gemini_model="gemini-3.5-flash-lite",
         ai_provider="api",
     )
     gemini_client = Mock()

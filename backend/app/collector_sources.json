@@ -1,29 +1,58 @@
 {
   "sources": [
     {
-      "id": "dota2-742-gameplay-update",
-      "url": "https://steamcommunity.com/app/570/announcements/?l=english",
-      "title": "Dota 2 Official Announcements — includes 7.42 Gameplay Update",
+      "id": "dota2-core-mechanics",
+      "url": "https://liquipedia.net/dota2/Mechanics",
+      "title": "Dota 2 Core Game Mechanics",
       "game": "dota2",
-      "topic": "gameplay_updates",
-      "source_type": "official"
+      "topic": "game_mechanics",
+      "source_type": "secondary",
+      "published_at": null
     },
     {
-      "id": "valorant-patch-notes-13-11",
-      "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/",
-      "title": "VALORANT Patch Notes 13.11",
+      "id": "dota2-new-player-objectives",
+      "url": "https://liquipedia.net/dota2/Tutorial",
+      "title": "Dota 2 New Player Tutorial and Objectives",
+      "game": "dota2",
+      "topic": "game_fundamentals",
+      "source_type": "secondary",
+      "published_at": null
+    },
+    {
+      "id": "valorant-beginners-guide",
+      "url": "https://playvalorant.com/en-us/news/announcements/beginners-guide/",
+      "title": "VALORANT Official Beginner's Guide",
       "game": "valorant",
-      "topic": "patch_updates",
+      "topic": "game_fundamentals",
       "source_type": "official",
-      "published_at": "2026-12-01"
+      "published_at": null
     },
     {
-      "id": "cs2-official-update",
-      "url": "https://steamcommunity.com/app/730/announcements/?l=english",
-      "title": "Counter-Strike 2 Official Announcements — includes November 11, 2026 Update",
+      "id": "valorant-agent-reference",
+      "url": "https://wiki.playvalorant.com/en-us/Agents",
+      "title": "VALORANT Agent Reference",
+      "game": "valorant",
+      "topic": "agents_and_abilities",
+      "source_type": "secondary",
+      "published_at": null
+    },
+    {
+      "id": "cs2-official-game-overview",
+      "url": "https://www.counter-strike.net/cs2",
+      "title": "Counter-Strike 2 Official Game Overview",
       "game": "cs2",
-      "topic": "gameplay_updates",
-      "source_type": "official"
+      "topic": "game_fundamentals",
+      "source_type": "official",
+      "published_at": null
+    },
+    {
+      "id": "cs2-core-mechanics",
+      "url": "https://counterstrikewiki.com/Mechanics",
+      "title": "Counter-Strike 2 Core Mechanics",
+      "game": "cs2",
+      "topic": "game_mechanics",
+      "source_type": "secondary",
+      "published_at": null
     }
   ]
 }

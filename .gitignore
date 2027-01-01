@@ -21,6 +21,7 @@ __pycache__/
 .Python
 backend/.venv/
 backend/venv/
+backend/data/collected_knowledge/
 venv/
 .venv/
 pip-wheel-metadata/

@@ -38,6 +38,19 @@ python -m uvicorn app.main:app --reload
 
 The backend API docs are available at <http://localhost:8000/docs>. Keep the service-role key in the backend environment only.
 
+### Collect approved knowledge documents
+
+The manual collector reads only approved entries in `backend/app/collector_sources.json`. The manifest starts empty; add a source only after reviewing its terms and access rules. Each entry requires an `id`, `url`, `game` (`dota2`, `valorant`, or `cs2`), `topic`, and `source_type` (`official` or `secondary`). `title` and `published_at` are optional; publication dates use `YYYY-MM-DD`. From the `backend` directory, run:
+
+```powershell
+python -m app.collect_documents
+python -m app.collect_documents --source-id approved-source-id
+```
+
+Collected JSON documents are saved under `backend/data/collected_knowledge/`, which is ignored by Git because it may contain copied third-party content. The collector honors `robots.txt`, validates redirect destinations and public IP addresses, and does not write downloaded HTML to disk. It rejects URL userinfo and common credential/token parameter names in query strings or query-style fragments case-insensitively; this is a name-based denylist and cannot identify secrets under arbitrary parameter names or in path text. Never put credentials in source URLs.
+
+Each source collection has a 60-second total deadline and accepts `robots.txt` crawl delays up to 10 seconds by default. An invalid or larger published delay blocks collection rather than being ignored. Override these limits explicitly with `--deadline-seconds` (maximum 300 seconds) and `--max-crawl-delay-seconds` (maximum 60 seconds). Timed-out operating-system DNS lookups cannot be cancelled; the collector stops waiting and permits only one outstanding resolver worker, so a stuck lookup can block further DNS attempts in that process until the OS call returns.
+
 ### Frontend
 
 In a separate PowerShell window:

@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "id": "dota2-742-gameplay-update",
+      "url": "https://steamcommunity.com/app/570/announcements/?l=english",
+      "title": "Dota 2 Official Announcements — includes 7.42 Gameplay Update",
+      "game": "dota2",
+      "topic": "gameplay_updates",
+      "source_type": "official"
+    },
+    {
+      "id": "valorant-patch-notes-13-11",
+      "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/",
+      "title": "VALORANT Patch Notes 13.11",
+      "game": "valorant",
+      "topic": "patch_updates",
+      "source_type": "official",
+      "published_at": "2026-12-01"
+    },
+    {
+      "id": "cs2-official-update",
+      "url": "https://steamcommunity.com/app/730/announcements/?l=english",
+      "title": "Counter-Strike 2 Official Announcements — includes November 11, 2026 Update",
+      "game": "cs2",
+      "topic": "gameplay_updates",
+      "source_type": "official"
+    }
+  ]
+}
